@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaMask Connection Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>MetaMask Connection Test</h1>
+    <div id="status"></div>
+    
+    <button onclick="testConnection()">Test Connection</button>
+    <button onclick="checkNetwork()">Check Network</button>
+    <button onclick="addNetwork()">Add Local Network</button>
+    
+    <script>
+        function log(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = new Date().toLocaleTimeString() + ': ' + message;
+            statusDiv.appendChild(div);
+        }
+
+        async function testConnection() {
+            try {
+                log('Testing MetaMask connection...');
+                
+                if (typeof window.ethereum === 'undefined') {
+                    log('❌ MetaMask is not installed', 'error');
+                    return;
+                }
+                
+                log('✅ MetaMask is installed');
+                log('MetaMask isConnected: ' + window.ethereum.isConnected());
+                log('MetaMask chainId: ' + window.ethereum.chainId);
+                
+                const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                log('Current accounts: ' + accounts.length);
+                
+                if (accounts.length === 0) {
+                    log('Requesting account access...');
+                    const newAccounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    log('✅ Connected to: ' + newAccounts[0], 'success');
+                } else {
+                    log('✅ Already connected to: ' + accounts[0], 'success');
+                }
+                
+            } catch (error) {
+                log('❌ Connection failed: ' + error.message, 'error');
+            }
+        }
+
+        async function checkNetwork() {
+            try {
+                const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                log('Current Chain ID: ' + chainId);
+                
+                if (chainId === '0x539') { // 1337 in hex
+                    log('✅ Connected to Hardhat Local Network', 'success');
+                } else {
+                    log('⚠️ Not connected to Hardhat network (Chain ID should be 0x539)', 'warning');
+                }
+            } catch (error) {
+                log('❌ Network check failed: ' + error.message, 'error');
+            }
+        }
+
+        async function addNetwork() {
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_addEthereumChain',
+                    params: [{
+                        chainId: '0x539', // 1337 in hexadecimal
+                        chainName: 'Hardhat Local',
+                        rpcUrls: ['http://127.0.0.1:8545'],
+                        nativeCurrency: {
+                            name: 'ETH',
+                            symbol: 'ETH',
+                            decimals: 18
+                        }
+                    }]
+                });
+                log('✅ Network added successfully', 'success');
+            } catch (error) {
+                if (error.code === 4902) {
+                    log('Network already exists', 'warning');
+                } else {
+                    log('❌ Failed to add network: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // Auto-run basic checks
+        window.onload = function() {
+            log('Page loaded. Starting checks...');
+            setTimeout(testConnection, 1000);
+        };
+    </script>
+</body>
+</html>

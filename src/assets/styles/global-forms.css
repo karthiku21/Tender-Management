@@ -1,0 +1,155 @@
+/* Global Form Improvements */
+.form-control {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(102, 126, 234, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 0.9rem 1rem !important;
+  transition: all 0.3s ease !important;
+  font-size: 0.95rem !important;
+  color: #495057 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25), 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-1px) !important;
+  outline: none !important;
+}
+
+.form-control::placeholder {
+  color: #6c757d !important;
+  opacity: 0.7 !important;
+}
+
+.form-select {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(102, 126, 234, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 0.9rem 1rem !important;
+  transition: all 0.3s ease !important;
+  font-size: 0.95rem !important;
+  color: #495057 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.form-select:focus {
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25), 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-1px) !important;
+  outline: none !important;
+}
+
+/* Input Groups */
+.input-group-text {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(102, 126, 234, 0.3) !important;
+  border-right: none !important;
+  border-radius: 12px 0 0 12px !important;
+  color: #667eea !important;
+  font-weight: 500 !important;
+}
+
+.input-group .form-control {
+  border-left: none !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+
+/* Textarea */
+.form-control[type="textarea"], 
+textarea.form-control {
+  min-height: 100px !important;
+  resize: vertical !important;
+}
+
+/* Form Labels */
+.form-label {
+  color: #495057 !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem !important;
+  font-size: 0.9rem !important;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 12px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+  text-transform: none !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4) !important;
+  background: linear-gradient(135deg, #5a6fd8, #6a42a0) !important;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #6c757d, #545b62) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4) !important;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #28a745, #20c997) !important;
+  border: none !important;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4) !important;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #ffc107, #fd7e14) !important;
+  border: none !important;
+  color: #212529 !important;
+}
+
+.btn-warning:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4) !important;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc3545, #c82333) !important;
+  border: none !important;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4) !important;
+}
+
+/* Cards */
+.card {
+  border-radius: 15px !important;
+  border: 1px solid rgba(102, 126, 234, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.3s ease !important;
+}
+
+.card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.card-header {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)) !important;
+  border-bottom: 1px solid rgba(102, 126, 234, 0.2) !important;
+  border-radius: 15px 15px 0 0 !important;
+  font-weight: 600 !important;
+}
